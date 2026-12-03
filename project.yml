@@ -1,0 +1,69 @@
+name: Ghostune
+options:
+  bundleIdPrefix: digital.wisk
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    DEVELOPMENT_TEAM: 8MM5MR5TJ9
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+    SWIFT_STRICT_CONCURRENCY: minimal
+targets:
+  Ghostune:
+    type: application
+    platform: macOS
+    sources:
+      - path: Ghostune
+      - path: Python/app
+        type: folder
+        buildPhase: resources
+      - path: Python/app_packages
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - framework: Vendor/python/Python.xcframework
+        embed: true
+        codeSign: true
+      - target: GhostuneShare
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: digital.wisk.ghostune.mac
+        PRODUCT_NAME: Ghostune
+        INFOPLIST_FILE: Ghostune/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Ghostune/Ghostune.entitlements
+        SWIFT_OBJC_BRIDGING_HEADER: Ghostune/Bridge/Ghostune-Bridging-Header.h
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "Developer ID Application"
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        COMBINE_HIDPI_IMAGES: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        OTHER_CODE_SIGN_FLAGS: "--timestamp"
+    postBuildScripts:
+      - name: Slim and sign Python runtime
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          "$PROJECT_DIR/scripts/embed-python.sh"
+
+  # Share menu extension: Safari → Partager → Ghostune
+  GhostuneShare:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: ShareExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: digital.wisk.ghostune.mac.share
+        PRODUCT_NAME: GhostuneShare
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/ShareExtension.entitlements
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "Developer ID Application"
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        OTHER_CODE_SIGN_FLAGS: "--timestamp"

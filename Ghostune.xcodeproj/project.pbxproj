@@ -1,0 +1,645 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		077413788F828F429305CEE4 /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D130AADB8D79A9A492D57385 /* Sheets.swift */; };
+		257F23F6987EAC2D7450B72A /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1B5B4A63EC076546904505C /* Python.xcframework */; };
+		26CC235A3A1D06A756F9214E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F3A4C192118B05558E61AB /* Models.swift */; };
+		30CC9DD5752BB0B71970F7DB /* LibrarySidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02065927A721197AF641843B /* LibrarySidebar.swift */; };
+		3632CC53941CE3A97F0BEC37 /* Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2374196CC39E7CF4C467FB77 /* Commands.swift */; };
+		49CF0E2361E2CF3E79981947 /* PlayerControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F493D529128E9BB84CE4FA9 /* PlayerControls.swift */; };
+		4BB3C4F92BC7C98092D63F6F /* AddCollectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08DAFB417E3C5ED5ABC4F1B9 /* AddCollectionSheet.swift */; };
+		4DD6EB75CECDAEAE6D09BED5 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69373C0450B6DB423D933195 /* SettingsView.swift */; };
+		516EC6536994E626868BFD7E /* GhostuneShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7C59F0A22FF8854698E9851B /* GhostuneShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		633B6BCEB1A89C70BEC98008 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847047E64A465D64E23489E5 /* RootView.swift */; };
+		69E722D544BBD308CB9E8957 /* SoundList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737196E176634E01B6792731 /* SoundList.swift */; };
+		770112C9C9C77BF480976373 /* LibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58E3B51DE27DFDBAABD788C7 /* LibraryManager.swift */; };
+		77AA97CEF179D6C6EF7B7FB8 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EC1257A670E03E787BFA74F /* AudioPlayer.swift */; };
+		8BA75077689C33F6993A60E4 /* PlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92A9D9DCB0861F793597B987 /* PlayerBar.swift */; };
+		8F7E2306F8BC03610A29F4C2 /* app_packages in Resources */ = {isa = PBXBuildFile; fileRef = D938885E6256FA6F6AA4EEEB /* app_packages */; };
+		90425E5640635DE619FC2736 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 85ADF75FD8D30BC9D9766252 /* Assets.xcassets */; };
+		954156A372C095CF97FCBCA6 /* PythonBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 4FD1AFCA3697BFC6702DD2FC /* PythonBridge.m */; };
+		95552C04864A7FC80B14AF6B /* Equalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BFD6E414F3F3FF21707711F /* Equalizer.swift */; };
+		A4E72BC3986F8951DB1741E2 /* LoopingVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C63347426100AA153F1C79C /* LoopingVideo.swift */; };
+		A87F72CA07EF6D1F4EBAA35E /* app in Resources */ = {isa = PBXBuildFile; fileRef = D05FBF48B4C59E0B9EFF8E58 /* app */; };
+		AD86D9801B65FFCFC057CC7E /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC66CC7E54DB178DBF399 /* Components.swift */; };
+		B6E8B7FEDE4491943A2DE603 /* Stage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7EF121F24A2B71CB2D5FD1 /* Stage.swift */; };
+		CF91EE8ADE81E1A1EC909969 /* Python.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F1B5B4A63EC076546904505C /* Python.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		D1D74A919190F1E91EE9215C /* YTDLP.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3DFC447EA00941E09B9F76F /* YTDLP.swift */; };
+		D285FF202B4DB880777A5C2F /* GhostuneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2594EA57CB9B89F5B57E4388 /* GhostuneApp.swift */; };
+		DAC1CCE6541007358B1DBE6C /* PlayerPanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AEA0DCCAC42953E3BDE6113 /* PlayerPanels.swift */; };
+		DE57DCC3D4DB49ECFCB543D3 /* ImageTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0F6893239AD8AC437AAF16 /* ImageTools.swift */; };
+		EDB84BDDFD92C99CA51670C7 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF368D4EA6D75F10EBDFDD8 /* ShareViewController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D35AAE5DC332538B7CFC970E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7B2D3F6A2558C2F62FAE517A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 822B9F2D6E49C8E6E12BB967;
+			remoteInfo = GhostuneShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5EF0AEA1F6F82542C9EF8C90 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				516EC6536994E626868BFD7E /* GhostuneShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6099AF3D631E6F33425548F1 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				CF91EE8ADE81E1A1EC909969 /* Python.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		02065927A721197AF641843B /* LibrarySidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySidebar.swift; sourceTree = "<group>"; };
+		08DAFB417E3C5ED5ABC4F1B9 /* AddCollectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCollectionSheet.swift; sourceTree = "<group>"; };
+		16C8B596104684C354BA8EF9 /* Ghostune.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ghostune.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		17120CC28624D7F0E41B17C8 /* PythonBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PythonBridge.h; sourceTree = "<group>"; };
+		1AEA0DCCAC42953E3BDE6113 /* PlayerPanels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerPanels.swift; sourceTree = "<group>"; };
+		1C63347426100AA153F1C79C /* LoopingVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopingVideo.swift; sourceTree = "<group>"; };
+		2374196CC39E7CF4C467FB77 /* Commands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Commands.swift; sourceTree = "<group>"; };
+		2594EA57CB9B89F5B57E4388 /* GhostuneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GhostuneApp.swift; sourceTree = "<group>"; };
+		2BFD6E414F3F3FF21707711F /* Equalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Equalizer.swift; sourceTree = "<group>"; };
+		2F493D529128E9BB84CE4FA9 /* PlayerControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControls.swift; sourceTree = "<group>"; };
+		3A7EF121F24A2B71CB2D5FD1 /* Stage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage.swift; sourceTree = "<group>"; };
+		455691B3764890849646A237 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4FD1AFCA3697BFC6702DD2FC /* PythonBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PythonBridge.m; sourceTree = "<group>"; };
+		52F3A4C192118B05558E61AB /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		58E3B51DE27DFDBAABD788C7 /* LibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryManager.swift; sourceTree = "<group>"; };
+		69373C0450B6DB423D933195 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		737196E176634E01B6792731 /* SoundList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundList.swift; sourceTree = "<group>"; };
+		7C59F0A22FF8854698E9851B /* GhostuneShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GhostuneShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7EC1257A670E03E787BFA74F /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
+		847047E64A465D64E23489E5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		85ADF75FD8D30BC9D9766252 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		92A9D9DCB0861F793597B987 /* PlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerBar.swift; sourceTree = "<group>"; };
+		A0BF998627313543A1B7BFB8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AB5FC66CC7E54DB178DBF399 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		AF0F6893239AD8AC437AAF16 /* ImageTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageTools.swift; sourceTree = "<group>"; };
+		B59D5C7C754EDBCA6291E88D /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
+		CDF368D4EA6D75F10EBDFDD8 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		CE569AAC44DD65994C04C001 /* Ghostune-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Ghostune-Bridging-Header.h"; sourceTree = "<group>"; };
+		D05FBF48B4C59E0B9EFF8E58 /* app */ = {isa = PBXFileReference; lastKnownFileType = folder; name = app; path = Python/app; sourceTree = SOURCE_ROOT; };
+		D130AADB8D79A9A492D57385 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		D3DFC447EA00941E09B9F76F /* YTDLP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTDLP.swift; sourceTree = "<group>"; };
+		D938885E6256FA6F6AA4EEEB /* app_packages */ = {isa = PBXFileReference; lastKnownFileType = folder; name = app_packages; path = Python/app_packages; sourceTree = SOURCE_ROOT; };
+		DE22C89CAFD6A439019A6493 /* Ghostune.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Ghostune.entitlements; sourceTree = "<group>"; };
+		F1B5B4A63EC076546904505C /* Python.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Python.xcframework; path = Vendor/python/Python.xcframework; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		966AF733230B38BC9E4B50B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				257F23F6987EAC2D7450B72A /* Python.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		24D6AE3A1D786A774A65ECA3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				16C8B596104684C354BA8EF9 /* Ghostune.app */,
+				7C59F0A22FF8854698E9851B /* GhostuneShare.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		30B9AF5BC8E7A794738BAE9D = {
+			isa = PBXGroup;
+			children = (
+				A5928A09672408EB20E078EA /* Ghostune */,
+				3870BDD3E928FDD163B5AB8F /* Python */,
+				3E75B620D4427369EED3C1BE /* ShareExtension */,
+				F581A955FD13F33302865D01 /* Frameworks */,
+				24D6AE3A1D786A774A65ECA3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3870BDD3E928FDD163B5AB8F /* Python */ = {
+			isa = PBXGroup;
+			children = (
+				D05FBF48B4C59E0B9EFF8E58 /* app */,
+				D938885E6256FA6F6AA4EEEB /* app_packages */,
+			);
+			path = Python;
+			sourceTree = "<group>";
+		};
+		3E75B620D4427369EED3C1BE /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				455691B3764890849646A237 /* Info.plist */,
+				B59D5C7C754EDBCA6291E88D /* ShareExtension.entitlements */,
+				CDF368D4EA6D75F10EBDFDD8 /* ShareViewController.swift */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
+		74EAA54423A2D89A98EB91D5 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				CE569AAC44DD65994C04C001 /* Ghostune-Bridging-Header.h */,
+				17120CC28624D7F0E41B17C8 /* PythonBridge.h */,
+				4FD1AFCA3697BFC6702DD2FC /* PythonBridge.m */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		7B51FB438981B8E07F2143DD /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				7EC1257A670E03E787BFA74F /* AudioPlayer.swift */,
+				2BFD6E414F3F3FF21707711F /* Equalizer.swift */,
+				AF0F6893239AD8AC437AAF16 /* ImageTools.swift */,
+				58E3B51DE27DFDBAABD788C7 /* LibraryManager.swift */,
+				52F3A4C192118B05558E61AB /* Models.swift */,
+				D3DFC447EA00941E09B9F76F /* YTDLP.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		98CA6967BB0617D1A64E1DDB /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				08DAFB417E3C5ED5ABC4F1B9 /* AddCollectionSheet.swift */,
+				2374196CC39E7CF4C467FB77 /* Commands.swift */,
+				AB5FC66CC7E54DB178DBF399 /* Components.swift */,
+				02065927A721197AF641843B /* LibrarySidebar.swift */,
+				1C63347426100AA153F1C79C /* LoopingVideo.swift */,
+				92A9D9DCB0861F793597B987 /* PlayerBar.swift */,
+				2F493D529128E9BB84CE4FA9 /* PlayerControls.swift */,
+				1AEA0DCCAC42953E3BDE6113 /* PlayerPanels.swift */,
+				847047E64A465D64E23489E5 /* RootView.swift */,
+				69373C0450B6DB423D933195 /* SettingsView.swift */,
+				D130AADB8D79A9A492D57385 /* Sheets.swift */,
+				737196E176634E01B6792731 /* SoundList.swift */,
+				3A7EF121F24A2B71CB2D5FD1 /* Stage.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A5928A09672408EB20E078EA /* Ghostune */ = {
+			isa = PBXGroup;
+			children = (
+				85ADF75FD8D30BC9D9766252 /* Assets.xcassets */,
+				DE22C89CAFD6A439019A6493 /* Ghostune.entitlements */,
+				2594EA57CB9B89F5B57E4388 /* GhostuneApp.swift */,
+				A0BF998627313543A1B7BFB8 /* Info.plist */,
+				74EAA54423A2D89A98EB91D5 /* Bridge */,
+				7B51FB438981B8E07F2143DD /* Core */,
+				98CA6967BB0617D1A64E1DDB /* Views */,
+			);
+			path = Ghostune;
+			sourceTree = "<group>";
+		};
+		F581A955FD13F33302865D01 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F1B5B4A63EC076546904505C /* Python.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		69A9EB8D6FA6F9CC6BAE8E9F /* Ghostune */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0ADA54CA6AE8E98E8B4ED978 /* Build configuration list for PBXNativeTarget "Ghostune" */;
+			buildPhases = (
+				3E29C35BD9C240AE44E4232B /* Sources */,
+				5FE0AF6F2F18C33A2B2B953A /* Resources */,
+				966AF733230B38BC9E4B50B8 /* Frameworks */,
+				5EF0AEA1F6F82542C9EF8C90 /* Embed Foundation Extensions */,
+				6099AF3D631E6F33425548F1 /* Embed Frameworks */,
+				541DBA6CA4FAF42CE6A33B4F /* Slim and sign Python runtime */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CAF07FD894ABDB2C435A07C8 /* PBXTargetDependency */,
+			);
+			name = Ghostune;
+			packageProductDependencies = (
+			);
+			productName = Ghostune;
+			productReference = 16C8B596104684C354BA8EF9 /* Ghostune.app */;
+			productType = "com.apple.product-type.application";
+		};
+		822B9F2D6E49C8E6E12BB967 /* GhostuneShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 520845F13F910CEFDB9A82C6 /* Build configuration list for PBXNativeTarget "GhostuneShare" */;
+			buildPhases = (
+				B624897F14F9C31819E3D631 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GhostuneShare;
+			packageProductDependencies = (
+			);
+			productName = GhostuneShare;
+			productReference = 7C59F0A22FF8854698E9851B /* GhostuneShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7B2D3F6A2558C2F62FAE517A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					69A9EB8D6FA6F9CC6BAE8E9F = {
+						DevelopmentTeam = 8MM5MR5TJ9;
+						ProvisioningStyle = Manual;
+					};
+					822B9F2D6E49C8E6E12BB967 = {
+						DevelopmentTeam = 8MM5MR5TJ9;
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = DF44FCBD2549A24E35D1B384 /* Build configuration list for PBXProject "Ghostune" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 30B9AF5BC8E7A794738BAE9D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 24D6AE3A1D786A774A65ECA3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				69A9EB8D6FA6F9CC6BAE8E9F /* Ghostune */,
+				822B9F2D6E49C8E6E12BB967 /* GhostuneShare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5FE0AF6F2F18C33A2B2B953A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90425E5640635DE619FC2736 /* Assets.xcassets in Resources */,
+				A87F72CA07EF6D1F4EBAA35E /* app in Resources */,
+				8F7E2306F8BC03610A29F4C2 /* app_packages in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		541DBA6CA4FAF42CE6A33B4F /* Slim and sign Python runtime */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Slim and sign Python runtime";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n\"$PROJECT_DIR/scripts/embed-python.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3E29C35BD9C240AE44E4232B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BB3C4F92BC7C98092D63F6F /* AddCollectionSheet.swift in Sources */,
+				77AA97CEF179D6C6EF7B7FB8 /* AudioPlayer.swift in Sources */,
+				3632CC53941CE3A97F0BEC37 /* Commands.swift in Sources */,
+				AD86D9801B65FFCFC057CC7E /* Components.swift in Sources */,
+				95552C04864A7FC80B14AF6B /* Equalizer.swift in Sources */,
+				D285FF202B4DB880777A5C2F /* GhostuneApp.swift in Sources */,
+				DE57DCC3D4DB49ECFCB543D3 /* ImageTools.swift in Sources */,
+				770112C9C9C77BF480976373 /* LibraryManager.swift in Sources */,
+				30CC9DD5752BB0B71970F7DB /* LibrarySidebar.swift in Sources */,
+				A4E72BC3986F8951DB1741E2 /* LoopingVideo.swift in Sources */,
+				26CC235A3A1D06A756F9214E /* Models.swift in Sources */,
+				8BA75077689C33F6993A60E4 /* PlayerBar.swift in Sources */,
+				49CF0E2361E2CF3E79981947 /* PlayerControls.swift in Sources */,
+				DAC1CCE6541007358B1DBE6C /* PlayerPanels.swift in Sources */,
+				954156A372C095CF97FCBCA6 /* PythonBridge.m in Sources */,
+				633B6BCEB1A89C70BEC98008 /* RootView.swift in Sources */,
+				4DD6EB75CECDAEAE6D09BED5 /* SettingsView.swift in Sources */,
+				077413788F828F429305CEE4 /* Sheets.swift in Sources */,
+				69E722D544BBD308CB9E8957 /* SoundList.swift in Sources */,
+				B6E8B7FEDE4491943A2DE603 /* Stage.swift in Sources */,
+				D1D74A919190F1E91EE9215C /* YTDLP.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B624897F14F9C31819E3D631 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDB84BDDFD92C99CA51670C7 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CAF07FD894ABDB2C435A07C8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 822B9F2D6E49C8E6E12BB967 /* GhostuneShare */;
+			targetProxy = D35AAE5DC332538B7CFC970E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		55887C7103CA91B9877744A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+				PRODUCT_BUNDLE_IDENTIFIER = digital.wisk.ghostune.mac.share;
+				PRODUCT_NAME = GhostuneShare;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		60C10881AD3269E123B326BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 8MM5MR5TJ9;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		70E3B1E1FDDAA13F251ADEC7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Ghostune/Ghostune.entitlements;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/python\"",
+				);
+				INFOPLIST_FILE = Ghostune/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+				PRODUCT_BUNDLE_IDENTIFIER = digital.wisk.ghostune.mac;
+				PRODUCT_NAME = Ghostune;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Ghostune/Bridge/Ghostune-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		80DFC4DB083EDDA27F139690 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+				PRODUCT_BUNDLE_IDENTIFIER = digital.wisk.ghostune.mac.share;
+				PRODUCT_NAME = GhostuneShare;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		AB83A0A4A8B3409A56230603 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 8MM5MR5TJ9;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D27B6C176E2A1D442AEAC630 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Ghostune/Ghostune.entitlements;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/python\"",
+				);
+				INFOPLIST_FILE = Ghostune/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+				PRODUCT_BUNDLE_IDENTIFIER = digital.wisk.ghostune.mac;
+				PRODUCT_NAME = Ghostune;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Ghostune/Bridge/Ghostune-Bridging-Header.h";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0ADA54CA6AE8E98E8B4ED978 /* Build configuration list for PBXNativeTarget "Ghostune" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				70E3B1E1FDDAA13F251ADEC7 /* Debug */,
+				D27B6C176E2A1D442AEAC630 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		520845F13F910CEFDB9A82C6 /* Build configuration list for PBXNativeTarget "GhostuneShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				80DFC4DB083EDDA27F139690 /* Debug */,
+				55887C7103CA91B9877744A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DF44FCBD2549A24E35D1B384 /* Build configuration list for PBXProject "Ghostune" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				60C10881AD3269E123B326BA /* Debug */,
+				AB83A0A4A8B3409A56230603 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7B2D3F6A2558C2F62FAE517A /* Project object */;
+}

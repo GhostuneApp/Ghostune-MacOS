@@ -1,0 +1,17 @@
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcarchive
+
+# Python runtime and packages (fetched by scripts/bootstrap.sh)
+Vendor/python/
+Python/app_packages/
+__pycache__/
+
+# Local release output and design tooling
+Release/
+.impeccable/
+
+.DS_Store
