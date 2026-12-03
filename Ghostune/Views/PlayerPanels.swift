@@ -200,3 +200,158 @@ struct EQCurve: View {
         }
     }
 }
+
+// MARK: - Full-screen player
+
+/// The video (or the cover) filling the whole screen, with the sound's name and the transport over it.
+/// Opens the window in macOS full screen; closing it (×, Échap, or leaving full screen) brings the window back.
+struct FullscreenPlayer: View {
+    @Environment(AudioPlayer.self) private var player
+    @Environment(LibraryManager.self) private var library
+    @Environment(AppState.self) private var state
+    @AppStorage(LibraryManager.backgroundKey) private var bgMode = "artwork"
+    @State private var window: NSWindow?
+    /// We put the window in full screen ourselves, so we take it back out on close.
+    @State private var enteredFullScreen = false
+    @State private var controlsVisible = true
+    @State private var hideTask: Task<Void, Never>?
+    @State private var aspect: CGFloat = 9.0 / 16
+
+    private var model: Track? { player.current.flatMap { library.findTrack($0.id) } }
+
+    var body: some View {
+        ZStack {
+            Color.black
+            if let track = player.current {
+                if let video = model?.videoURL {
+                    // The clip whole, as a lit card, floating in its own blurred light (no black bars).
+                    let clock = { [player] in (player.livePosition, player.isPlaying, player.rate) }
+                    GeometryReader { geo in
+                        let w = min((geo.size.height - 64) * aspect, geo.size.width - 96)
+                        ZStack {
+                            LoopingVideo(url: video, clock: clock, style: .ambient)
+                                .opacity(0.9)
+                            Color.black.opacity(0.3)
+                            LoopingVideo(url: video, clock: clock,
+                                         onAspect: { a in withAnimation(.smooth(duration: 0.4)) { aspect = min(max(a, 0.5), 1.9) } })
+                                .frame(width: w, height: w / aspect)
+                                .clipShape(.rect(cornerRadius: 24, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
+                                    .strokeBorder(.white.opacity(0.14), lineWidth: 1))
+                                .shadow(color: .black.opacity(0.55), radius: 40, y: 20)
+                        }
+                        .frame(width: geo.size.width, height: geo.size.height)
+                    }
+                    .id(video)
+                    .transition(.opacity)
+                } else {
+                    StageBackground(tint: track.artworkURL)
+                    GeometryReader { geo in
+                        let side = min(geo.size.width, geo.size.height) * 0.6
+                        ArtworkView(url: track.artworkURL, size: side, corner: 12)
+                            .shadow(color: .black.opacity(0.5), radius: 30, y: 16)
+                            .position(x: geo.size.width / 2, y: geo.size.height * 0.45)
+                    }
+                    .id(track.id)
+                }
+                overlay(track)
+                    .opacity(controlsVisible ? 1 : 0)
+                    .animation(.easeOut(duration: 0.25), value: controlsVisible)
+            }
+        }
+        .ignoresSafeArea()
+        .foregroundStyle(.white)
+        .onContinuousHover { phase in
+            if case .active = phase { revealControls() }
+        }
+        .background(WindowReader { window = $0 })
+        .onChange(of: window, initial: true) { _, w in enterFullScreen(w) }
+        .onChange(of: player.current?.id, initial: true) { _, id in
+            if let id, bgMode == "video" { library.prioritizeVideo(for: id) }
+        }
+        .onChange(of: player.current == nil) { _, none in if none { close() } }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { note in
+            // Left full screen from the green button or the menu: close the player too.
+            guard (note.object as? NSWindow) == window, enteredFullScreen else { return }
+            enteredFullScreen = false
+            state.showFullscreen = false
+        }
+        .onDisappear { hideTask?.cancel() }
+    }
+
+    private func overlay(_ track: PlayableTrack) -> some View {
+        VStack(spacing: 0) {
+            HStack {
+                Spacer()
+                Button { close() } label: { Icon("x", size: 20) }
+                    .buttonStyle(IconButtonStyle(size: 40))
+                    .keyboardShortcut(.cancelAction)
+                    .help("Quitter le plein écran (Échap)")
+            }
+            .padding(24)
+            .background(LinearGradient(colors: [.black.opacity(0.55), .clear], startPoint: .top, endPoint: .bottom))
+            Spacer()
+            VStack(spacing: 18) {
+                VStack(spacing: 6) {
+                    Text(track.title).font(.system(size: 34, weight: .heavy)).lineLimit(2).multilineTextAlignment(.center)
+                    Text(track.artist).font(.title3.weight(.medium)).foregroundStyle(.white.opacity(0.75)).lineLimit(1)
+                }
+                ProgressSlider().frame(maxWidth: 720)
+                TransportControls(compact: false, large: true)
+            }
+            .padding(.horizontal, 40)
+            .padding(.top, 60)
+            .padding(.bottom, 40)
+            .frame(maxWidth: .infinity)
+            .background(LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .top, endPoint: .bottom))
+        }
+    }
+
+    /// Controls fade out after a few seconds without the mouse moving (like a video player).
+    private func revealControls() {
+        controlsVisible = true
+        hideTask?.cancel()
+        hideTask = Task {
+            try? await Task.sleep(for: .seconds(3))
+            guard !Task.isCancelled, player.isPlaying else { return }
+            controlsVisible = false
+        }
+    }
+
+    private func enterFullScreen(_ w: NSWindow?) {
+        guard let w, !w.styleMask.contains(.fullScreen) else { revealControls(); return }
+        enteredFullScreen = true
+        w.toggleFullScreen(nil)
+        revealControls()
+    }
+
+    private func close() {
+        if enteredFullScreen, let window, window.styleMask.contains(.fullScreen) {
+            enteredFullScreen = false
+            window.toggleFullScreen(nil)
+        }
+        state.showFullscreen = false
+    }
+}
+
+/// Hands the hosting NSWindow to SwiftUI once the view is in one.
+struct WindowReader: NSViewRepresentable {
+    let onWindow: (NSWindow?) -> Void
+
+    final class Probe: NSView {
+        var onWindow: ((NSWindow?) -> Void)?
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            let w = window
+            DispatchQueue.main.async { [weak self] in self?.onWindow?(w) }
+        }
+    }
+
+    func makeNSView(context: Context) -> Probe {
+        let v = Probe()
+        v.onWindow = onWindow
+        return v
+    }
+
+    func updateNSView(_ v: Probe, context: Context) { v.onWindow = onWindow }
+}

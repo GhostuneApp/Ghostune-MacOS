@@ -56,6 +56,9 @@ struct GhostuneCommands: Commands {
             Button("Revenir au son en cours") { showMain(); state.showPlayer() }
                 .keyboardShortcut("l")
                 .disabled(player.current == nil || state.opened == nil)
+            Button("Lecteur plein écran") { showMain(); state.showFullscreen.toggle() }
+                .keyboardShortcut("f", modifiers: [.command, .shift])
+                .disabled(player.current == nil)
             Button(state.showQueue ? "Masquer la file d'attente" : "Afficher la file d'attente") { showMain(); state.showQueue.toggle() }
                 .keyboardShortcut("u", modifiers: [.command, .option])
             Button("Égaliseur…") { showMain(); state.showEqualizer = true }

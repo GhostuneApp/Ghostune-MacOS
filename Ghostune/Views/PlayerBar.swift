@@ -65,12 +65,6 @@ struct PlayerBar: View {
 
     private var tools: some View {
         HStack(spacing: 2) {
-            Button { stageShowsPlayer ? state.open(ListRoute(contextKey: player.contextKey) ?? .all) : state.showPlayer() } label: {
-                Icon("maximize-2", size: 16)
-            }
-            .buttonStyle(IconButtonStyle(size: 32, lit: stageShowsPlayer && player.current != nil))
-            .help("Lecteur en grand (⌘L)")
-            .disabled(player.current == nil)
             SpeedMenu()
             Button { showEQ.toggle() } label: { Icon("sliders-vertical", size: 17) }
                 .buttonStyle(IconButtonStyle(size: 32, lit: player.equalizer.enabled))

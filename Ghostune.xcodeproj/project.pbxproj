@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		077413788F828F429305CEE4 /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D130AADB8D79A9A492D57385 /* Sheets.swift */; };
+		2392ED2FC103BD2D90AF911E /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = C17BCEC4869CE8A769FA3951 /* Updater.swift */; };
 		257F23F6987EAC2D7450B72A /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1B5B4A63EC076546904505C /* Python.xcframework */; };
 		26CC235A3A1D06A756F9214E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F3A4C192118B05558E61AB /* Models.swift */; };
 		30CC9DD5752BB0B71970F7DB /* LibrarySidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02065927A721197AF641843B /* LibrarySidebar.swift */; };
@@ -25,6 +26,7 @@
 		90425E5640635DE619FC2736 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 85ADF75FD8D30BC9D9766252 /* Assets.xcassets */; };
 		954156A372C095CF97FCBCA6 /* PythonBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 4FD1AFCA3697BFC6702DD2FC /* PythonBridge.m */; };
 		95552C04864A7FC80B14AF6B /* Equalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BFD6E414F3F3FF21707711F /* Equalizer.swift */; };
+		A20B1046AE45ADFD517724DB /* UpdateViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94F76CCD40E58318CD9449BA /* UpdateViews.swift */; };
 		A4E72BC3986F8951DB1741E2 /* LoopingVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C63347426100AA153F1C79C /* LoopingVideo.swift */; };
 		A87F72CA07EF6D1F4EBAA35E /* app in Resources */ = {isa = PBXBuildFile; fileRef = D05FBF48B4C59E0B9EFF8E58 /* app */; };
 		AD86D9801B65FFCFC057CC7E /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC66CC7E54DB178DBF399 /* Components.swift */; };
@@ -95,10 +97,12 @@
 		847047E64A465D64E23489E5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		85ADF75FD8D30BC9D9766252 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		92A9D9DCB0861F793597B987 /* PlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerBar.swift; sourceTree = "<group>"; };
+		94F76CCD40E58318CD9449BA /* UpdateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateViews.swift; sourceTree = "<group>"; };
 		A0BF998627313543A1B7BFB8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AB5FC66CC7E54DB178DBF399 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		AF0F6893239AD8AC437AAF16 /* ImageTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageTools.swift; sourceTree = "<group>"; };
 		B59D5C7C754EDBCA6291E88D /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
+		C17BCEC4869CE8A769FA3951 /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
 		CDF368D4EA6D75F10EBDFDD8 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		CE569AAC44DD65994C04C001 /* Ghostune-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Ghostune-Bridging-Header.h"; sourceTree = "<group>"; };
 		D05FBF48B4C59E0B9EFF8E58 /* app */ = {isa = PBXFileReference; lastKnownFileType = folder; name = app; path = Python/app; sourceTree = SOURCE_ROOT; };
@@ -178,6 +182,7 @@
 				AF0F6893239AD8AC437AAF16 /* ImageTools.swift */,
 				58E3B51DE27DFDBAABD788C7 /* LibraryManager.swift */,
 				52F3A4C192118B05558E61AB /* Models.swift */,
+				C17BCEC4869CE8A769FA3951 /* Updater.swift */,
 				D3DFC447EA00941E09B9F76F /* YTDLP.swift */,
 			);
 			path = Core;
@@ -199,6 +204,7 @@
 				D130AADB8D79A9A492D57385 /* Sheets.swift */,
 				737196E176634E01B6792731 /* SoundList.swift */,
 				3A7EF121F24A2B71CB2D5FD1 /* Stage.swift */,
+				94F76CCD40E58318CD9449BA /* UpdateViews.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -367,6 +373,8 @@
 				077413788F828F429305CEE4 /* Sheets.swift in Sources */,
 				69E722D544BBD308CB9E8957 /* SoundList.swift in Sources */,
 				B6E8B7FEDE4491943A2DE603 /* Stage.swift in Sources */,
+				A20B1046AE45ADFD517724DB /* UpdateViews.swift in Sources */,
+				2392ED2FC103BD2D90AF911E /* Updater.swift in Sources */,
 				D1D74A919190F1E91EE9215C /* YTDLP.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -445,7 +453,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 8MM5MR5TJ9;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -467,7 +475,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -558,7 +566,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 8MM5MR5TJ9;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -574,7 +582,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

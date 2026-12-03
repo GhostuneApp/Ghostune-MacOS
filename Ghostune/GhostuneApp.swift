@@ -7,6 +7,7 @@ struct GhostuneApp: App {
     @State private var library: LibraryManager
     @State private var player = AudioPlayer()
     @State private var state = AppState()
+    @State private var updater = Updater()
 
     init() {
         // An explicit store inside Ghostune's folder: the app isn't sandboxed, so the default
@@ -23,9 +24,11 @@ struct GhostuneApp: App {
                 .environment(library)
                 .environment(player)
                 .environment(state)
+                .updateAnnouncements(updater)
                 .tint(Theme.accent)
                 .preferredColorScheme(.dark)
                 .frame(minWidth: 860, minHeight: 560)
+                .background(WindowChrome())
                 .onAppear {
                     let lib = library
                     player.onTrackStarted = { id in lib.recordPlay(id) }
@@ -38,13 +41,17 @@ struct GhostuneApp: App {
         .defaultSize(width: 1180, height: 760)
         .windowStyle(.hiddenTitleBar)
         .windowBackgroundDragBehavior(.enabled)
-        .commands { GhostuneCommands(player: player, library: library, state: state) }
+        .commands {
+            GhostuneCommands(player: player, library: library, state: state)
+            UpdateCommands(updater: updater)
+        }
 
         Settings {
             SettingsView()
                 .environment(library)
                 .environment(player)
                 .environment(state)
+                .environment(updater)
                 .tint(Theme.accent)
                 .preferredColorScheme(.dark)
         }
@@ -64,6 +71,8 @@ final class AppState {
     var showNewPlaylist = false
     var showQueue = false
     var showEqualizer = false
+    /// The video / cover in full screen, over everything.
+    var showFullscreen = false
     var searchText = ""
     /// Links being read right now (shared from Safari, ghostune:// links…).
     var importing = 0
@@ -120,5 +129,60 @@ extension View {
     func themedBackground() -> some View {
         scrollContentBackground(.hidden)
             .background(Theme.background)
+    }
+}
+
+/// Moves the close / minimize / zoom buttons in from the window's corner so they sit inside the
+/// library card instead of against the edge. AppKit lays the title bar out again on resize and
+/// after full screen, so the offset is applied again each time.
+struct WindowChrome: NSViewRepresentable {
+    /// Distance from the window's top-left corner to the close button.
+    static let inset = CGPoint(x: 18, y: 16)
+
+    final class Coordinator {
+        var observers: [NSObjectProtocol] = []
+        deinit { observers.forEach(NotificationCenter.default.removeObserver) }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeNSView(context: Context) -> NSView {
+        let v = NSView()
+        DispatchQueue.main.async {
+            guard let window = v.window else { return }
+            Self.place(window)
+            let names: [Notification.Name] = [NSWindow.didResizeNotification, NSWindow.didEndLiveResizeNotification,
+                                              NSWindow.didExitFullScreenNotification, NSWindow.didBecomeKeyNotification,
+                                              NSWindow.didResignKeyNotification]
+            context.coordinator.observers = names.map { name in
+                NotificationCenter.default.addObserver(forName: name, object: window, queue: .main) { [weak window] _ in
+                    MainActor.assumeIsolated { if let window { Self.place(window) } }
+                }
+            }
+        }
+        return v
+    }
+
+    func updateNSView(_ v: NSView, context: Context) {
+        if let window = v.window { Self.place(window) }
+    }
+
+    static func place(_ window: NSWindow) {
+        guard !window.styleMask.contains(.fullScreen),
+              let close = window.standardWindowButton(.closeButton),
+              let mini = window.standardWindowButton(.miniaturizeButton),
+              let zoom = window.standardWindowButton(.zoomButton),
+              let titlebar = close.superview?.superview else { return }
+        let buttons = [close, mini, zoom]
+        let spacing = max(mini.frame.minX - close.frame.minX, 20)
+        let height = close.frame.height + inset.y * 2
+        // The title bar container is resized so the buttons are not clipped once moved down.
+        var bar = titlebar.frame
+        bar.size.height = height
+        bar.origin.y = window.frame.height - height
+        titlebar.frame = bar
+        for (i, b) in buttons.enumerated() {
+            b.setFrameOrigin(NSPoint(x: inset.x + CGFloat(i) * spacing, y: (height - b.frame.height) / 2))
+        }
     }
 }

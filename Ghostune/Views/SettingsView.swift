@@ -9,6 +9,7 @@ struct SettingsView: View {
             Tab("Bibliothèque", image: "Lucide/library") { LibrarySettings() }
             Tab("Stockage", image: "Lucide/layers") { StorageSettings() }
             Tab("Moteur", image: "Lucide/settings") { EngineSettings() }
+            Tab("Mises à jour", image: "Lucide/refresh-cw") { UpdateSettings() }
         }
         .frame(width: 540)
         .scenePadding()

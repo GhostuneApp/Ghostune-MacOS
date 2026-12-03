@@ -20,46 +20,41 @@ struct NowPlayingStage: View {
     /// `videoFileName` is only set once the file is in place, and cleared when videos are deleted.
     private var videoURL: URL? { videoMode ? model?.videoURL : nil }
 
+    @State private var stageSize = CGSize(width: 1000, height: 700)
+
     var body: some View {
         if let track = player.current {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    // Same header as a list page: the sound's art, then its big title. With the video
-                    // background on, the TikTok clip loops in place of the cover, in its own 9:16 frame.
-                    HStack(alignment: .bottom, spacing: 28) {
-                        cover(track)
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text(track.title)
-                                .font(.system(size: 56, weight: .heavy))
-                                .lineLimit(2).minimumScaleFactor(0.5)
-                            HStack(spacing: 6) {
-                                Text(track.artist).fontWeight(.semibold).foregroundStyle(.white)
-                                if let model, !model.uploader.isEmpty, model.uploader != track.artist {
-                                    Text("· @\(model.uploader)")
-                                }
-                                if track.duration > 0 { Text("· \(formatTime(track.duration))").monospacedDigit() }
-                            }
-                            .font(.callout.weight(.medium))
-                            .foregroundStyle(.white.opacity(0.8))
-                            .lineLimit(1)
-                            contextLine
+                    if videoMode {
+                        theatre(track)
+                    } else {
+                        // Same header as a list page: the sound's art, then its big title.
+                        HStack(alignment: .bottom, spacing: 28) {
+                            ArtworkView(url: track.artworkURL, size: 232, corner: 8)
+                                .shadow(color: .black.opacity(0.5), radius: 24, y: 14)
+                                .id(track.id)
+                                .transition(.opacity)
+                            titleBlock(track)
+                            Spacer(minLength: 0)
                         }
-                        Spacer(minLength: 0)
-                    }
-                    .padding(.horizontal, 32)
-                    .padding(.top, 28)
-                    .padding(.bottom, 26)
-
-                    actions(track)
                         .padding(.horizontal, 32)
-                        .padding(.bottom, 22)
+                        .padding(.top, 28)
+                        .padding(.bottom, 26)
+
+                        actions(track)
+                            .padding(.horizontal, 32)
+                            .padding(.bottom, 22)
+                    }
 
                     UpNext()
                 }
                 .padding(.bottom, 24)
             }
             .foregroundStyle(.white)
-            .background { StageBackground(tint: track.artworkURL) }
+            .background { StageBackground(tint: track.artworkURL, video: videoURL) }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { stageSize = $0 }
+            .animation(.smooth(duration: 0.45), value: videoMode)
             .onChange(of: player.current?.id, initial: true) { _, id in
                 entry = id.flatMap { id in library.findTrack(id).map { (id, $0) } }
                 if let id, videoMode { library.prioritizeVideo(for: id) }
@@ -72,29 +67,41 @@ struct NowPlayingStage: View {
         }
     }
 
-    @ViewBuilder
-    private func cover(_ track: PlayableTrack) -> some View {
-        if let videoURL {
-            LoopingVideo(url: videoURL, clock: { [player] in (player.livePosition, player.isPlaying, player.rate) })
-                .id(videoURL)
-                .frame(width: 200, height: 356)
-                .clipShape(.rect(cornerRadius: 10, style: .continuous))
-                .shadow(color: .black.opacity(0.5), radius: 24, y: 14)
-                .transition(.opacity)
-        } else {
-            ArtworkView(url: track.artworkURL, size: 232, corner: 8)
-                .shadow(color: .black.opacity(0.5), radius: 24, y: 14)
-                .overlay(alignment: .bottom) {
-                    if videoMode {
-                        IconLabel("Vidéo en téléchargement…", icon: "circle-arrow-down", size: 12)
-                            .font(.caption.weight(.medium))
-                            .padding(.horizontal, 10).padding(.vertical, 6)
-                            .background(.black.opacity(0.55), in: .capsule)
-                            .padding(10)
-                    }
+    /// Video mode: the TikTok clip is the star. A tall card with its own light spilling over the
+    /// whole stage (the blurred clip behind), the title and actions beside it.
+    private func theatre(_ track: PlayableTrack) -> some View {
+        HStack(alignment: .center, spacing: 44) {
+            VideoHero(url: videoURL, track: track, height: min(max(stageSize.height * 0.68, 340), 680),
+                      maxWidth: min(620, max(260, stageSize.width * 0.46)))
+            VStack(alignment: .leading, spacing: 14) {
+                NowPlayingEyebrow()
+                titleBlock(track)
+                actions(track).padding(.top, 10)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 40)
+        .padding(.top, 32)
+        .padding(.bottom, 36)
+    }
+
+    private func titleBlock(_ track: PlayableTrack) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(track.title)
+                .font(.system(size: 56, weight: .heavy))
+                .lineLimit(2).minimumScaleFactor(0.5)
+                .contentTransition(.opacity)
+            HStack(spacing: 6) {
+                Text(track.artist).fontWeight(.semibold).foregroundStyle(.white)
+                if let model, !model.uploader.isEmpty, model.uploader != track.artist {
+                    Text("· @\(model.uploader)")
                 }
-                .id(track.id)
-                .transition(.opacity)
+                if track.duration > 0 { Text("· \(formatTime(track.duration))").monospacedDigit() }
+            }
+            .font(.callout.weight(.medium))
+            .foregroundStyle(.white.opacity(0.8))
+            .lineLimit(1)
+            contextLine
         }
     }
 
@@ -181,6 +188,170 @@ struct NowPlayingStage: View {
             .help("Plus d'options")
 
             Spacer()
+        }
+    }
+}
+
+/// The clip as a tall glass card: rounded, lit from its own colour, with a thin progress line.
+/// Hover shows play / pause and full screen; a click elsewhere on the clip goes back to the cover.
+/// While the video is still downloading, the cover waits in the same frame, so nothing jumps.
+private struct VideoHero: View {
+    let url: URL?
+    let track: PlayableTrack
+    let height: CGFloat
+    let maxWidth: CGFloat
+    @Environment(AudioPlayer.self) private var player
+    @Environment(AppState.self) private var state
+    @State private var aspect: CGFloat = 9.0 / 16
+    @State private var hover = false
+    @AppStorage(LibraryManager.backgroundKey) private var bgMode = "artwork"
+
+    var body: some View {
+        let w = min(height * aspect, maxWidth)
+        let h = w / aspect
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        let glow = track.artworkURL.map { ArtworkColor.color(for: $0) } ?? Theme.accent
+        ZStack {
+            if let url {
+                LoopingVideo(url: url, clock: { [player] in (player.livePosition, player.isPlaying, player.rate) },
+                             onAspect: { a in withAnimation(.smooth(duration: 0.4)) { aspect = min(max(a, 0.5), 1.9) } })
+                    .id(url)
+                    .transition(.opacity)
+            } else {
+                waiting(width: w).transition(.opacity)
+            }
+        }
+        .frame(width: w, height: h)
+        .overlay(alignment: .bottom) { progress(width: w) }
+        .overlay { controls }
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(LinearGradient(colors: [.white.opacity(0.32), .white.opacity(0.04)],
+                                                   startPoint: .top, endPoint: .bottom), lineWidth: 1))
+        .shadow(color: glow.opacity(0.5), radius: 50, y: 20)
+        .shadow(color: .black.opacity(0.45), radius: 18, y: 10)
+        // Paused, the card settles back a little; playing, it comes forward.
+        .scaleEffect(player.isPlaying ? 1 : 0.965)
+        .animation(.spring(duration: 0.5, bounce: 0.25), value: player.isPlaying)
+        .animation(.smooth(duration: 0.4), value: url)
+        .contentShape(shape)
+        .onHover { h in withAnimation(.easeOut(duration: 0.18)) { hover = h } }
+        .onTapGesture { withAnimation(.smooth(duration: 0.4)) { bgMode = "artwork" } }
+        .help("Cliquer pour revenir à la pochette")
+    }
+
+    private func progress(width w: CGFloat) -> some View {
+        let frac = player.duration > 0 ? min(max(player.currentTime / player.duration, 0), 1) : 0
+        let track = w - 32
+        return ZStack(alignment: .bottom) {
+            LinearGradient(colors: [.clear, .black.opacity(0.5)], startPoint: .top, endPoint: .bottom)
+                .frame(height: 80)
+            ZStack(alignment: .leading) {
+                Capsule().fill(.white.opacity(0.22))
+                Capsule().fill(.white).frame(width: max(3, track * frac))
+                    .shadow(color: .white.opacity(0.6), radius: 4)
+                    .animation(.linear(duration: 0.25), value: frac)
+            }
+            .frame(width: track, height: 3)
+            .padding(.bottom, 16)
+        }
+        .allowsHitTesting(false)
+    }
+
+    private var controls: some View {
+        ZStack {
+            Color.black.opacity(hover ? 0.22 : 0)
+            Button { player.togglePlay() } label: {
+                Icon(player.isPlaying ? "pause" : "play", size: 26, filled: true)
+                    .offset(x: player.isPlaying ? 0 : 2)
+                    .frame(width: 66, height: 66)
+                    .background(.black.opacity(0.38), in: .circle)
+                    .overlay(Circle().strokeBorder(.white.opacity(0.25), lineWidth: 1))
+                    .contentShape(.circle)
+            }
+            .buttonStyle(.plain)
+            .opacity(hover || !player.isPlaying ? 1 : 0)
+            .scaleEffect(hover || !player.isPlaying ? 1 : 0.85)
+            .help(player.isPlaying ? "Pause (espace)" : "Lecture (espace)")
+            VStack {
+                HStack {
+                    Spacer()
+                    Button { state.showFullscreen = true } label: {
+                        Icon("maximize-2", size: 15)
+                            .frame(width: 34, height: 34)
+                            .background(.black.opacity(0.38), in: .circle)
+                            .overlay(Circle().strokeBorder(.white.opacity(0.2), lineWidth: 1))
+                            .contentShape(.circle)
+                    }
+                    .buttonStyle(.plain)
+                    .help("Plein écran (⇧⌘F)")
+                }
+                Spacer()
+            }
+            .padding(12)
+            .opacity(hover ? 1 : 0)
+        }
+        .foregroundStyle(.white)
+        .animation(.easeOut(duration: 0.2), value: player.isPlaying)
+    }
+
+    /// Cover on its own blurred colour, with a quiet "on its way" chip.
+    private func waiting(width w: CGFloat) -> some View {
+        ZStack {
+            Theme.card
+            if let tint = track.artworkURL, let image = ImageCache.blurred(tint) {
+                Image(nsImage: image).resizable().interpolation(.high).scaledToFill()
+            }
+            Color.black.opacity(0.2)
+            ArtworkView(url: track.artworkURL, size: w * 0.62, corner: 12)
+                .shadow(color: .black.opacity(0.45), radius: 20, y: 10)
+            VStack {
+                Spacer()
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Vidéo en préparation…")
+                }
+                .font(.caption.weight(.semibold))
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .background(.black.opacity(0.45), in: .capsule)
+                .padding(.bottom, 34)
+            }
+        }
+    }
+}
+
+/// Small accent "EN LECTURE" label with three bouncing bars while the music plays.
+private struct NowPlayingEyebrow: View {
+    @Environment(AudioPlayer.self) private var player
+
+    var body: some View {
+        HStack(spacing: 8) {
+            EqualizerBars(active: player.isPlaying).frame(width: 13, height: 12)
+            Text(player.isPlaying ? "EN LECTURE" : "EN PAUSE")
+                .font(.caption.weight(.bold))
+                .tracking(1.6)
+                .contentTransition(.opacity)
+        }
+        .foregroundStyle(Theme.accent)
+        .animation(.easeOut(duration: 0.2), value: player.isPlaying)
+    }
+}
+
+struct EqualizerBars: View {
+    let active: Bool
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: !active)) { ctx in
+            let t = ctx.date.timeIntervalSinceReferenceDate
+            GeometryReader { geo in
+                HStack(alignment: .bottom, spacing: 2) {
+                    ForEach(0..<3, id: \.self) { i in
+                        let wave = abs(sin(t * (3.6 + Double(i) * 1.7) + Double(i) * 1.3))
+                        Capsule()
+                            .frame(height: active ? geo.size.height * (0.3 + 0.7 * wave) : geo.size.height * 0.3)
+                    }
+                }
+                .frame(maxHeight: .infinity, alignment: .bottom)
+            }
         }
     }
 }
@@ -286,15 +457,18 @@ struct StageBackground: View {
         ZStack {
             Theme.background
             if let video {
-                LoopingVideo(url: video, clock: { [player] in (player.livePosition, player.isPlaying, player.rate) })
+                // The clip's light, not the clip: a tiny blurred copy stretched over the stage,
+                // so the colours breathe with the video. Edges and bottom melt into the night.
+                LoopingVideo(url: video, clock: { [player] in (player.livePosition, player.isPlaying, player.rate) }, style: .ambient)
                     .id(video)
+                    .opacity(0.9)
                     .transition(.opacity)
-                // Text sits on the right: darken that side, keep the clip alive on the left.
-                LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: Theme.background.opacity(0.35), location: 0.3),
-                                       .init(color: Theme.background.opacity(0.82), location: 0.55),
-                                       .init(color: Theme.background.opacity(0.92), location: 1)],
-                               startPoint: .leading, endPoint: .trailing)
-                LinearGradient(colors: [.black.opacity(0.35), .clear, .clear, Theme.background], startPoint: .top, endPoint: .bottom)
+                RadialGradient(colors: [.clear, Theme.background.opacity(0.7)], center: UnitPoint(x: 0.3, y: 0.3),
+                               startRadius: 60, endRadius: 1000)
+                LinearGradient(stops: [.init(color: Theme.background.opacity(0.1), location: 0),
+                                       .init(color: Theme.background.opacity(0.35), location: 0.45),
+                                       .init(color: Theme.background, location: 0.95)],
+                               startPoint: .top, endPoint: .bottom)
             } else if let tint {
                 let color = ArtworkColor.color(for: tint)
                 LinearGradient(colors: [color, color.opacity(0.5), Theme.background], startPoint: .top, endPoint: .bottom)
@@ -334,6 +508,16 @@ struct ListStage: View {
     @State private var syncing = false
     @State private var editing = false
     @State private var confirmDelete = false
+    @State private var stageSize = CGSize(width: 1000, height: 700)
+    @AppStorage(LibraryManager.backgroundKey) private var bgMode = "artwork"
+
+    private var videoMode: Bool { bgMode == "video" }
+    /// This list is the one playing: in video mode its header shows the playing sound's clip.
+    private var listIsCurrent: Bool { player.current != nil && player.contextKey == route.contextKey }
+    private var playingVideo: URL? {
+        guard videoMode, listIsCurrent, let id = player.current?.id else { return nil }
+        return tracks.first { $0.videoID == id }?.videoURL
+    }
 
     private var collection: TTCollection? {
         if case .collection(let url) = route { return collections.first { $0.sourceURL == url } }
@@ -362,9 +546,18 @@ struct ListStage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     // Spotify-like header: big cover, big title, details; it scrolls away with the list.
+                    // In video mode, while this list plays, the clip takes the cover's place: same page, same spot.
                     HStack(alignment: .bottom, spacing: 26) {
-                        ListArt(info: info, size: 200)
-                            .shadow(color: .black.opacity(0.5), radius: 24, y: 14)
+                        if videoMode, listIsCurrent, let current = player.current {
+                            VideoHero(url: playingVideo, track: current,
+                                      height: min(max(stageSize.height * 0.5, 280), 520),
+                                      maxWidth: min(520, max(240, stageSize.width * 0.4)))
+                                .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                        } else {
+                            ListArt(info: info, size: 200)
+                                .shadow(color: .black.opacity(0.5), radius: 24, y: 14)
+                                .transition(.opacity)
+                        }
                         VStack(alignment: .leading, spacing: 10) {
                             Text(info.title).font(.system(size: 56, weight: .heavy)).lineLimit(2).minimumScaleFactor(0.5)
                             Text([info.subtitle, total > 0 ? durationText(total) : nil].compactMap { $0 }.joined(separator: " · "))
@@ -397,6 +590,15 @@ struct ListStage: View {
                         .buttonStyle(IconButtonStyle(size: 40))
                         .font(.system(size: 22, weight: .semibold))
                         .help("Lecture aléatoire")
+                        Button {
+                            withAnimation(.smooth(duration: 0.4)) { bgMode = videoMode ? "artwork" : "video" }
+                            if videoMode {
+                                library.fetchMissingVideos()
+                                if listIsCurrent, let id = player.current?.id { library.prioritizeVideo(for: id) }
+                            }
+                        } label: { Icon(videoMode ? "film" : "image", size: 20) }
+                        .buttonStyle(IconButtonStyle(size: 34, lit: videoMode))
+                        .help(videoMode ? "Afficher la pochette" : "Afficher la vidéo TikTok du son en cours")
                         actions
                             .font(.system(size: 20, weight: .semibold))
                         Spacer()
@@ -416,7 +618,12 @@ struct ListStage: View {
                 .padding(.bottom, 24)
             }
             .foregroundStyle(.white)
-            .background { StageBackground(tint: info.tint) }
+            .background { StageBackground(tint: info.tint, video: playingVideo) }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { stageSize = $0 }
+            .animation(.smooth(duration: 0.4), value: videoMode)
+            .onChange(of: player.current?.id, initial: true) { _, id in
+                if let id, videoMode, listIsCurrent { library.prioritizeVideo(for: id) }
+            }
             .sheet(isPresented: $editing) { editSheet(info) }
             .confirmationDialog("Supprimer la playlist « \(info.title) » ?", isPresented: $confirmDelete) {
                 Button("Supprimer", role: .destructive) {

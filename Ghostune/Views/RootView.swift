@@ -6,6 +6,7 @@ struct RootView: View {
     @Environment(AudioPlayer.self) private var player
     @Environment(LibraryManager.self) private var library
     @Environment(AppState.self) private var state
+    @Environment(Updater.self) private var updater
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("library.width") private var libraryWidth: Double = 300
     @AppStorage("library.collapsed") private var libraryCollapsed = false
@@ -24,6 +25,10 @@ struct RootView: View {
         @Bindable var state = state
         // Spotify-like: the library in a resizable left panel, the stage beside it, the player bar across the bottom.
         VStack(spacing: 0) {
+            // New version waiting (see Updater): a slim bar across the very top of the window.
+            if updater.bannerVisible {
+                UpdateBanner().transition(.move(edge: .top).combined(with: .opacity))
+            }
             HStack(spacing: 0) {
                 LibrarySidebar(collapsed: libraryCollapsed) { toggleLibrary() }
                     .frame(width: libraryCollapsed ? Self.collapsedWidth : libraryWidth)
@@ -42,6 +47,13 @@ struct RootView: View {
             QueueView()
                 .inspectorColumnWidth(min: 260, ideal: 300, max: 400)
         }
+        .overlay {
+            if state.showFullscreen {
+                FullscreenPlayer().transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.25), value: state.showFullscreen)
+        .animation(.spring(duration: 0.35), value: updater.bannerVisible)
         .sheet(isPresented: $state.showAddCollection) { AddCollectionSheet() }
         .sheet(isPresented: $state.showNewPlaylist) { NewPlaylistSheet() }
         .sheet(isPresented: $state.showEqualizer) { EqualizerSheet() }
