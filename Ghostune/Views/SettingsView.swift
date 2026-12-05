@@ -1,18 +1,103 @@
 import SwiftData
 import SwiftUI
 
-/// ⌘, — Ghostune › Réglages.
+/// ⌘, — Ghostune › Réglages. Shown on the stage, in the main window.
 struct SettingsView: View {
-    var body: some View {
-        TabView {
-            Tab("Lecture", image: "Lucide/play") { PlaybackSettings() }
-            Tab("Bibliothèque", image: "Lucide/library") { LibrarySettings() }
-            Tab("Stockage", image: "Lucide/layers") { StorageSettings() }
-            Tab("Moteur", image: "Lucide/settings") { EngineSettings() }
-            Tab("Mises à jour", image: "Lucide/refresh-cw") { UpdateSettings() }
+    @Environment(AppState.self) private var state
+    @State private var page: Page = .playback
+    @Namespace private var tabPill
+
+    private enum Page: String, CaseIterable, Identifiable {
+        case playback = "Lecture", library = "Bibliothèque", storage = "Stockage", engine = "Moteur", updates = "Mises à jour"
+        var id: String { rawValue }
+        var icon: String {
+            switch self {
+            case .playback: "play"
+            case .library: "library"
+            case .storage: "layers"
+            case .engine: "settings"
+            case .updates: "refresh-cw"
+            }
         }
-        .frame(width: 540)
-        .scenePadding()
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text("Réglages")
+                .font(.title2.weight(.bold))
+                .frame(maxWidth: .infinity)
+                .padding(.top, 28)
+
+            tabBar
+                .padding(.top, 14).padding(.bottom, 6)
+
+            Group {
+                switch page {
+                case .playback: PlaybackSettings()
+                case .library: LibrarySettings()
+                case .storage: StorageSettings()
+                case .engine: EngineSettings()
+                case .updates: UpdateSettings()
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .frame(maxWidth: 640)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.background)
+        // Esc closes the page (no visible button: the gear in the shelf toggles it too).
+        .background {
+            Button("") { state.showSettings = false }
+                .keyboardShortcut(.cancelAction)
+                .opacity(0).frame(width: 0, height: 0).accessibilityHidden(true)
+        }
+    }
+
+    /// Icon + label tabs; a soft violet pill slides to the selected one.
+    private var tabBar: some View {
+        HStack(spacing: 4) {
+            ForEach(Page.allCases) { item in
+                SettingsTab(title: item.rawValue, icon: item.icon, selected: page == item, pill: tabPill) {
+                    page = item
+                }
+            }
+        }
+        // Only the tab bar animates: the page below swaps at once (no cross-fade of two forms).
+        .animation(.spring(duration: 0.32, bounce: 0.12), value: page)
+        .frame(maxWidth: .infinity)
+    }
+}
+
+private struct SettingsTab: View {
+    let title: String
+    let icon: String
+    let selected: Bool
+    let pill: Namespace.ID
+    let action: () -> Void
+    @State private var hover = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 7) {
+                Icon(icon, size: 15)
+                Text(title).font(.system(size: 13, weight: selected ? .semibold : .medium))
+            }
+            .foregroundStyle(selected ? Theme.accent : (hover ? Color.white.opacity(0.85) : Theme.textSecondary))
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .background {
+                if selected {
+                    Capsule().fill(Theme.accent.opacity(0.16))
+                        .overlay(Capsule().strokeBorder(Theme.accent.opacity(0.28), lineWidth: 1))
+                        .matchedGeometryEffect(id: "pill", in: pill)
+                } else if hover {
+                    Capsule().fill(Color.white.opacity(0.06))
+                }
+            }
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .onHover { hover = $0 }
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 

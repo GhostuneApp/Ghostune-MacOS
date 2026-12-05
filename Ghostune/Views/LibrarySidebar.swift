@@ -58,8 +58,8 @@ struct LibrarySidebar: View {
             Button { state.showQueue.toggle() } label: { Icon("list-music", size: 17) }
                 .buttonStyle(IconButtonStyle(size: 30, lit: state.showQueue))
                 .help("File d'attente")
-            SettingsLink { Icon("settings", size: 17) }
-                .buttonStyle(IconButtonStyle(size: 30))
+            Button { state.showSettings.toggle() } label: { Icon("settings", size: 17) }
+                .buttonStyle(IconButtonStyle(size: 30, lit: state.showSettings))
                 .help("Réglages")
         }
         .padding(.top, 38)
@@ -255,8 +255,8 @@ struct LibrarySidebar: View {
             Button { state.showQueue.toggle() } label: { Icon("list-music", size: 17) }
                 .buttonStyle(IconButtonStyle(size: 30, lit: state.showQueue))
                 .help("File d'attente (⌥⌘U)")
-            SettingsLink { Icon("settings", size: 17) }
-                .buttonStyle(IconButtonStyle(size: 30))
+            Button { state.showSettings.toggle() } label: { Icon("settings", size: 17) }
+                .buttonStyle(IconButtonStyle(size: 30, lit: state.showSettings))
                 .help("Réglages (⌘,)")
         }
         .padding(.top, 8)

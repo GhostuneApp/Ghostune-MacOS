@@ -1,8 +1,15 @@
 import SwiftData
 import SwiftUI
 
+/// Closing the window (⌘W) leaves the app running in the background and the music playing, like Spotify.
+/// Clicking the Dock icon brings the window back; ⌘Q quits for real.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+}
+
 @main
 struct GhostuneApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     let container: ModelContainer
     @State private var library: LibraryManager
     @State private var player = AudioPlayer()
@@ -45,18 +52,6 @@ struct GhostuneApp: App {
             GhostuneCommands(player: player, library: library, state: state)
             UpdateCommands(updater: updater)
         }
-
-        Settings {
-            SettingsView()
-                .environment(library)
-                .environment(player)
-                .environment(state)
-                .environment(updater)
-                .tint(Theme.accent)
-                .preferredColorScheme(.dark)
-        }
-        .modelContainer(container)
-
     }
 }
 
@@ -73,6 +68,8 @@ final class AppState {
     var showAddCollection = false
     var showNewPlaylist = false
     var showQueue = false
+    /// Settings shown in the window itself (over the stage), not in a separate window.
+    var showSettings = false
     var showEqualizer = false
     /// The video / cover in full screen, over everything.
     var showFullscreen = false
@@ -84,6 +81,7 @@ final class AppState {
     func open(_ route: ListRoute?) {
         withAnimation(.spring(duration: 0.5, bounce: 0.18)) {
             searchText = ""
+            showSettings = false
             opened = route
         }
         UserDefaults.standard.set(route?.contextKey, forKey: Self.openedKey)

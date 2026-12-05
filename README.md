@@ -37,6 +37,9 @@ This is the Mac version of [Ghostune for iPhone](https://github.com/GhostuneApp/
 <p align="center">
   <img src="assets/screenshots/queue.png" alt="The queue panel, with the sounds up next">
 </p>
+<p align="center">
+  <img src="assets/screenshots/settings.png" alt="Settings, shown inside the window">
+</p>
 
 ## Install
 

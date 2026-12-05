@@ -1,47 +1,85 @@
 import SwiftUI
 
-/// "À suivre" inspector: drag to reorder, double-click to jump, ⌫ or the × to remove.
+/// "File d'attente": a panel on the right, same look as the library on the left (a raised card with rows).
+/// Drag to reorder, double-click to jump, ⌫ or the × to remove.
 struct QueueView: View {
     @Environment(AudioPlayer.self) private var player
+    @Environment(AppState.self) private var state
     @State private var selection = Set<Int>()
 
     var body: some View {
-        List(selection: $selection) {
-            if let cur = player.current {
-                Section("En cours de lecture") {
-                    HStack(spacing: 10) {
-                        ArtworkView(url: cur.artworkURL, size: 36, corner: 4)
-                        VStack(alignment: .leading) {
-                            Text(cur.title).foregroundStyle(Theme.accent).lineLimit(1)
-                            Text(cur.artist).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                        }
-                    }
-                    .selectionDisabled()
-                }
+        VStack(alignment: .leading, spacing: 0) {
+            header
+            if let cur = player.current { nowPlaying(cur).padding(.top, 14) }
+            upNextHeader.padding(.top, 18)
+            list
+        }
+        .padding(.top, 14)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Theme.card, in: .rect(cornerRadius: 10, style: .continuous))
+    }
+
+    private var header: some View {
+        HStack {
+            Text("File d'attente").font(.title3.weight(.bold))
+            Spacer(minLength: 0)
+            Button { state.showQueue = false } label: { Icon("x", size: 15) }
+                .buttonStyle(IconButtonStyle(size: 28))
+                .help("Fermer la file d'attente")
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private func nowPlaying(_ cur: PlayableTrack) -> some View {
+        HStack(spacing: 12) {
+            ArtworkView(url: cur.artworkURL, size: 44, corner: 5)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(cur.title).font(.body.weight(.medium)).foregroundStyle(Theme.accent).lineLimit(1)
+                Text(cur.artist).font(.callout).foregroundStyle(Theme.textSecondary).lineLimit(1)
             }
-            Section {
-                if player.upcoming.isEmpty {
-                    Text(player.repeatMode == .all ? "La liste reprendra au début." : "Rien après ce titre.")
-                        .foregroundStyle(.secondary)
-                        .selectionDisabled()
-                }
-                ForEach(Array(player.upcoming.enumerated()), id: \.offset) { offset, t in
-                    QueueRow(track: t) { player.removeUpcoming(at: IndexSet(integer: offset)) }
-                        .tag(offset)
-                        .contextMenu {
-                            Button("Lire maintenant") { player.jump(toUpcoming: offset) }
-                            Button("Retirer de la file") { player.removeUpcoming(at: IndexSet(integer: offset)) }
-                        }
-                }
-                .onMove { player.moveUpcoming(from: $0, to: $1); selection = [] }
-            } header: {
-                HStack {
-                    Text("À suivre")
-                    Spacer()
-                    if !player.upcoming.isEmpty { Text(sonsLabel(player.upcoming.count)).foregroundStyle(.secondary) }
-                }
+            Spacer(minLength: 4)
+            PlayingBars(size: 14, animating: player.isPlaying).foregroundStyle(Theme.accent)
+        }
+        .padding(8)
+        .background(Theme.accent.opacity(0.12), in: .rect(cornerRadius: 8, style: .continuous))
+        .padding(.horizontal, 8)
+    }
+
+    private var upNextHeader: some View {
+        HStack {
+            Text("À suivre").font(.callout.weight(.semibold)).foregroundStyle(Theme.textSecondary)
+            Spacer()
+            if !player.upcoming.isEmpty {
+                Text(sonsLabel(player.upcoming.count)).font(.callout).foregroundStyle(Theme.textSecondary).monospacedDigit()
             }
         }
+        .padding(.horizontal, 16).padding(.bottom, 6)
+    }
+
+    private var list: some View {
+        List(selection: $selection) {
+            if player.upcoming.isEmpty {
+                Text(player.repeatMode == .all ? "La liste reprendra au début." : "Rien après ce titre.")
+                    .font(.callout).foregroundStyle(Theme.textSecondary)
+                    .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                    .selectionDisabled()
+            }
+            ForEach(Array(player.upcoming.enumerated()), id: \.offset) { offset, t in
+                QueueRow(track: t, selected: selection.contains(offset)) { player.removeUpcoming(at: IndexSet(integer: offset)) }
+                    .tag(offset)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
+                    .contextMenu {
+                        Button("Lire maintenant") { player.jump(toUpcoming: offset) }
+                        Button("Retirer de la file") { player.removeUpcoming(at: IndexSet(integer: offset)) }
+                    }
+            }
+            .onMove { player.moveUpcoming(from: $0, to: $1); selection = [] }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .scrollIndicators(.never)
         .contextMenu(forSelectionType: Int.self) { _ in } primaryAction: { offsets in
             if let o = offsets.min() { player.jump(toUpcoming: o); selection = [] }
         }
@@ -54,24 +92,29 @@ struct QueueView: View {
 
 private struct QueueRow: View {
     let track: PlayableTrack
+    let selected: Bool
     let remove: () -> Void
     @State private var hover = false
 
     var body: some View {
-        HStack(spacing: 10) {
-            ArtworkView(url: track.artworkURL, size: 36, corner: 4)
-            VStack(alignment: .leading) {
-                Text(track.title).lineLimit(1)
-                Text(track.artist).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+        HStack(spacing: 12) {
+            ArtworkView(url: track.artworkURL, size: 40, corner: 5)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(track.title).font(.body.weight(.medium)).lineLimit(1)
+                Text(track.artist).font(.callout).foregroundStyle(Theme.textSecondary).lineLimit(1)
             }
             Spacer(minLength: 4)
             if hover {
                 Button(action: remove) { Icon("circle-x", size: 16) }
-                    .buttonStyle(.borderless).foregroundStyle(.secondary).help("Retirer")
+                    .buttonStyle(.plain).foregroundStyle(Theme.textSecondary).help("Retirer")
             } else {
-                Text(formatTime(track.duration)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                Text(formatTime(track.duration)).font(.callout.monospacedDigit()).foregroundStyle(Theme.textSecondary)
             }
         }
+        .padding(8)
+        .background(selected ? Color.white.opacity(0.12) : (hover ? Color.white.opacity(0.06) : .clear),
+                    in: .rect(cornerRadius: 6))
+        .contentShape(.rect)
         .onHover { hover = $0 }
     }
 }

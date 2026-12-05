@@ -8,6 +8,11 @@ struct GhostuneCommands: Commands {
     let state: AppState
 
     var body: some Commands {
+        CommandGroup(replacing: .appSettings) {
+            Button("Réglages…") { showMain(); state.showSettings.toggle() }
+                .keyboardShortcut(",")
+        }
+
         CommandGroup(replacing: .newItem) {
             Button("Ajouter une collection TikTok…") { showMain(); state.showAddCollection = true }
                 .keyboardShortcut("n")

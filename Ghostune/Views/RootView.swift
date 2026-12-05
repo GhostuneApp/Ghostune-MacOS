@@ -37,22 +37,27 @@ struct RootView: View {
                 stage
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .clipShape(.rect(cornerRadius: 10, style: .continuous))
+                // The queue, in the same raised-card style as the library on the left.
+                if state.showQueue {
+                    QueueView()
+                        .frame(width: 320)
+                        .padding(.leading, 8)
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                }
             }
             .padding([.horizontal, .top], 8)
             PlayerBar()
         }
         .background(Theme.background)
         .ignoresSafeArea()
-        .inspector(isPresented: $state.showQueue) {
-            QueueView()
-                .inspectorColumnWidth(min: 260, ideal: 300, max: 400)
-        }
         .overlay {
             if state.showFullscreen {
                 FullscreenPlayer().transition(.opacity)
             }
         }
         .animation(.easeOut(duration: 0.25), value: state.showFullscreen)
+        .animation(.easeOut(duration: 0.2), value: state.showSettings)
+        .animation(.spring(duration: 0.35), value: state.showQueue)
         .animation(.spring(duration: 0.35), value: updater.bannerVisible)
         .sheet(isPresented: $state.showAddCollection) { AddCollectionSheet() }
         .sheet(isPresented: $state.showNewPlaylist) { NewPlaylistSheet() }
@@ -77,7 +82,10 @@ struct RootView: View {
 
     @ViewBuilder
     private var stage: some View {
-        if !state.searchText.trimmingCharacters(in: .whitespaces).isEmpty {
+        if state.showSettings {
+            SettingsView()
+                .transition(.opacity)
+        } else if !state.searchText.trimmingCharacters(in: .whitespaces).isEmpty {
             SearchStage(query: state.searchText.trimmingCharacters(in: .whitespaces))
                 .transition(.opacity)
         } else if let route = state.opened {
