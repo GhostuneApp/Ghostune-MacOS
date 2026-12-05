@@ -294,6 +294,59 @@ struct PillButtonStyle: ButtonStyle {
     }
 }
 
+extension View {
+    /// Text field in the app's style: a raised dark row with a violet ring while focused (no system blue ring).
+    func themedField(focused: Bool) -> some View {
+        textFieldStyle(.plain)
+            .padding(.horizontal, 12).padding(.vertical, 10)
+            .background(Theme.row, in: .rect(cornerRadius: 8, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .strokeBorder(focused ? Theme.accent.opacity(0.75) : Color.white.opacity(0.08), lineWidth: 1)
+            }
+            .focusEffectDisabled()
+            .tint(Theme.accent)
+            .animation(.easeOut(duration: 0.15), value: focused)
+    }
+}
+
+/// Soft secondary button for sheets (Annuler): a quiet pill, the prominent one being `PillButtonStyle`.
+struct QuietPillStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.body.weight(.medium))
+            .padding(.horizontal, 16).padding(.vertical, 8)
+            .foregroundStyle(Theme.textSecondary)
+            .background(Color.white.opacity(configuration.isPressed ? 0.12 : 0.06), in: .capsule)
+            .contentShape(.capsule)
+    }
+}
+
+/// One row of a custom dropdown: icon, label, shortcut hint; lights up on hover.
+struct MenuRow: View {
+    let icon: String
+    let title: String
+    var hint: String?
+    let action: () -> Void
+    @State private var hover = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Icon(icon, size: 16).foregroundStyle(hover ? Theme.accent : Theme.textSecondary).frame(width: 20)
+                Text(title).font(.body.weight(.medium))
+                Spacer(minLength: 12)
+                if let hint { Text(hint).font(.callout).foregroundStyle(Theme.textSecondary) }
+            }
+            .padding(.horizontal, 10).padding(.vertical, 8)
+            .background(hover ? Color.white.opacity(0.08) : .clear, in: .rect(cornerRadius: 6, style: .continuous))
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .onHover { hover = $0 }
+    }
+}
+
 /// Borderless icon button that lights up on hover (player bar, headers).
 struct IconButtonStyle: ButtonStyle {
     var size: CGFloat = 28

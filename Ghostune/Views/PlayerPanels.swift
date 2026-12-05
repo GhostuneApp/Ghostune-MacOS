@@ -70,9 +70,9 @@ struct QueueView: View {
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
-                    .contextMenu {
-                        Button("Lire maintenant") { player.jump(toUpcoming: offset) }
-                        Button("Retirer de la file") { player.removeUpcoming(at: IndexSet(integer: offset)) }
+                    .appContextMenu {
+                        [.action("Lire maintenant", icon: "play") { player.jump(toUpcoming: offset) },
+                         .action("Retirer de la file", icon: "circle-x") { player.removeUpcoming(at: IndexSet(integer: offset)) }]
                     }
             }
             .onMove { player.moveUpcoming(from: $0, to: $1); selection = [] }

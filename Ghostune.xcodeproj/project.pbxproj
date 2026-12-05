@@ -19,6 +19,7 @@
 		516EC6536994E626868BFD7E /* GhostuneShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7C59F0A22FF8854698E9851B /* GhostuneShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		633B6BCEB1A89C70BEC98008 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847047E64A465D64E23489E5 /* RootView.swift */; };
 		69E722D544BBD308CB9E8957 /* SoundList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737196E176634E01B6792731 /* SoundList.swift */; };
+		6E8B0ED3FECF676C1D37547C /* ContextMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2A2A38596308B396028B3B /* ContextMenu.swift */; };
 		770112C9C9C77BF480976373 /* LibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58E3B51DE27DFDBAABD788C7 /* LibraryManager.swift */; };
 		77AA97CEF179D6C6EF7B7FB8 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EC1257A670E03E787BFA74F /* AudioPlayer.swift */; };
 		8BA75077689C33F6993A60E4 /* PlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92A9D9DCB0861F793597B987 /* PlayerBar.swift */; };
@@ -83,6 +84,7 @@
 		1C63347426100AA153F1C79C /* LoopingVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopingVideo.swift; sourceTree = "<group>"; };
 		2374196CC39E7CF4C467FB77 /* Commands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Commands.swift; sourceTree = "<group>"; };
 		2594EA57CB9B89F5B57E4388 /* GhostuneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GhostuneApp.swift; sourceTree = "<group>"; };
+		2B2A2A38596308B396028B3B /* ContextMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextMenu.swift; sourceTree = "<group>"; };
 		2BFD6E414F3F3FF21707711F /* Equalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Equalizer.swift; sourceTree = "<group>"; };
 		2F493D529128E9BB84CE4FA9 /* PlayerControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControls.swift; sourceTree = "<group>"; };
 		3A7EF121F24A2B71CB2D5FD1 /* Stage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage.swift; sourceTree = "<group>"; };
@@ -194,6 +196,7 @@
 				08DAFB417E3C5ED5ABC4F1B9 /* AddCollectionSheet.swift */,
 				2374196CC39E7CF4C467FB77 /* Commands.swift */,
 				AB5FC66CC7E54DB178DBF399 /* Components.swift */,
+				2B2A2A38596308B396028B3B /* ContextMenu.swift */,
 				02065927A721197AF641843B /* LibrarySidebar.swift */,
 				1C63347426100AA153F1C79C /* LoopingVideo.swift */,
 				92A9D9DCB0861F793597B987 /* PlayerBar.swift */,
@@ -357,6 +360,7 @@
 				77AA97CEF179D6C6EF7B7FB8 /* AudioPlayer.swift in Sources */,
 				3632CC53941CE3A97F0BEC37 /* Commands.swift in Sources */,
 				AD86D9801B65FFCFC057CC7E /* Components.swift in Sources */,
+				6E8B0ED3FECF676C1D37547C /* ContextMenu.swift in Sources */,
 				95552C04864A7FC80B14AF6B /* Equalizer.swift in Sources */,
 				D285FF202B4DB880777A5C2F /* GhostuneApp.swift in Sources */,
 				DE57DCC3D4DB49ECFCB543D3 /* ImageTools.swift in Sources */,
@@ -453,7 +457,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 8MM5MR5TJ9;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -475,7 +479,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.1.2;
+				MARKETING_VERSION = 1.1.3;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -566,7 +570,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 8MM5MR5TJ9;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -582,7 +586,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.1.2;
+				MARKETING_VERSION = 1.1.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

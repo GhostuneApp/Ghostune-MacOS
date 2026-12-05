@@ -9,6 +9,7 @@ struct AddCollectionSheet: View {
     @State private var link = ""
     @State private var phase: Phase = .idle
     @FocusState private var focused: Bool
+    @State private var showHelp = false
 
     enum Phase: Equatable {
         case idle, loading, success(Int, String), failure(String)
@@ -55,6 +56,7 @@ struct AddCollectionSheet: View {
         }
         .padding(24)
         .frame(width: 520)
+        .presentationBackground(Theme.card)
         .animation(.spring(duration: 0.4), value: phase)
         .interactiveDismissDisabled(phase == .loading)
         .onAppear {
@@ -76,10 +78,10 @@ struct AddCollectionSheet: View {
                 }
             }
 
-            TextField("https://www.tiktok.com/@toi/collection/…", text: $link)
-                .textFieldStyle(.roundedBorder)
+            TextField("", text: $link, prompt: Text("https://www.tiktok.com/@toi/collection/…").foregroundStyle(Theme.textSecondary))
                 .font(.body.monospaced())
                 .focused($focused)
+                .themedField(focused: focused)
                 .onSubmit { Task { await add() } }
 
             if let d = detected {
@@ -92,7 +94,7 @@ struct AddCollectionSheet: View {
                 }
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Theme.card, in: .rect(cornerRadius: 8))
+                .background(Theme.row, in: .rect(cornerRadius: 8, style: .continuous))
             }
 
             if case .failure(let msg) = phase {
@@ -101,19 +103,32 @@ struct AddCollectionSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            DisclosureGroup("Où trouver le lien ?") {
-                Text("Dans TikTok : **Profil → Favoris → Collections**, ouvre une collection, puis **Partager → Copier le lien**. Un lien de vidéo fonctionne aussi. Depuis Safari, tu peux aussi utiliser **Partager → Ghostune**.")
-                    .font(.callout).foregroundStyle(.secondary)
-                    .padding(.top, 4)
+            Button { withAnimation(.easeOut(duration: 0.2)) { showHelp.toggle() } } label: {
+                HStack(spacing: 6) {
+                    Icon("chevron-down", size: 13).rotationEffect(.degrees(showHelp ? 0 : -90))
+                    Text("Où trouver le lien ?").font(.callout.weight(.medium))
+                }
+                .foregroundStyle(Theme.textSecondary)
+                .contentShape(.rect)
             }
-            .font(.callout)
+            .buttonStyle(.plain)
+            if showHelp {
+                Text("Dans TikTok : **Profil → Favoris → Collections**, ouvre une collection, puis **Partager → Copier le lien**. Un lien de vidéo fonctionne aussi. Depuis Safari, tu peux aussi utiliser **Partager → Ghostune**.")
+                    .font(.callout).foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity)
+            }
 
             HStack {
                 Spacer()
-                Button("Annuler", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
+                Button("Annuler", role: .cancel) { dismiss() }
+                    .buttonStyle(QuietPillStyle()).keyboardShortcut(.cancelAction)
+                let empty = link.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 Button("Ajouter") { Task { await add() } }
+                    .buttonStyle(PillButtonStyle(prominent: true))
                     .keyboardShortcut(.defaultAction)
-                    .disabled(link.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .disabled(empty)
+                    .opacity(empty ? 0.4 : 1)
             }
         }
     }

@@ -112,20 +112,27 @@ struct NewPlaylistSheet: View {
     @Environment(AppState.self) private var state
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
+    @FocusState private var focused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Nouvelle playlist").font(.title2.bold())
-            TextField("Nom de la playlist", text: $name).textFieldStyle(.roundedBorder)
+            TextField("", text: $name, prompt: Text("Nom de la playlist").foregroundStyle(Theme.textSecondary))
+                .focused($focused)
+                .themedField(focused: focused)
                 .onSubmit(create)
             HStack {
                 Spacer()
-                Button("Annuler", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
-                Button("Créer", action: create).keyboardShortcut(.defaultAction)
+                Button("Annuler", role: .cancel) { dismiss() }
+                    .buttonStyle(QuietPillStyle()).keyboardShortcut(.cancelAction)
+                Button("Créer", action: create)
+                    .buttonStyle(PillButtonStyle(prominent: true)).keyboardShortcut(.defaultAction)
             }
         }
-        .padding(20)
-        .frame(width: 360)
+        .padding(22)
+        .frame(width: 380)
+        .presentationBackground(Theme.card)
+        .onAppear { focused = true }
     }
 
     private func create() {

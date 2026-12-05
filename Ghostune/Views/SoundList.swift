@@ -52,7 +52,7 @@ struct SoundList: View {
                                  select: { selected = t.videoID },
                                  play: { play(t, in: rows) },
                                  like: { library.toggleFavorite(t) },
-                                 menu: { AnyView(Deferred { menu(t, in: rows) }) })
+                                 menu: { entries(t, in: rows) })
                         .draggable(t.videoID) {
                             HStack(spacing: 8) {
                                 ArtworkView(url: t.artworkURL, size: 32, corner: 4)
@@ -60,7 +60,7 @@ struct SoundList: View {
                             }
                             .padding(6).background(Theme.row, in: .rect(cornerRadius: 8))
                         }
-                        .contextMenu { Deferred { menu(t, in: rows) } }
+                        .appContextMenu { entries(t, in: rows) }
                     }
                 } header: {
                     header(layout)
@@ -161,33 +161,32 @@ struct SoundList: View {
         player.play(playable, startAt: i, context: sort == nil ? playContext : nil)
     }
 
-    @ViewBuilder
-    private func menu(_ t: Track, in rows: [Track]) -> some View {
+    /// The actions of a sound's right-click / ••• menu.
+    private func entries(_ t: Track, in rows: [Track]) -> [MenuEntry] {
+        var e: [MenuEntry] = []
         if let p = t.playable {
-            Button("Lire") { play(t, in: rows) }
-            Button("Lire ensuite") { player.playNext(p) }
-            Button("Ajouter à la file d'attente") { player.addToQueue(p) }
-            Divider()
+            e += [.action("Lire", icon: "play") { play(t, in: rows) },
+                  .action("Lire ensuite", icon: "list-plus") { player.playNext(p) },
+                  .action("Ajouter à la file d'attente", icon: "list-music") { player.addToQueue(p) },
+                  .divider]
         }
-        Menu("Ajouter à une playlist") {
-            Button("Nouvelle playlist…") { playlistName = ""; newPlaylistFor = t }
-            if !playlists.isEmpty { Divider() }
-            ForEach(playlists) { pl in
-                Button(pl.name) { library.add(t, to: pl) }
-            }
-        }
-        Button(t.isFavorite ? "Retirer des titres likés" : "Ajouter aux titres likés") { library.toggleFavorite(t) }
-        Divider()
-        Button("Renommer…") { newName = t.displayTitle; renaming = t }
-        if let url = URL(string: t.sourceURL) { Link("Voir sur TikTok", destination: url) }
+        var lists: [MenuEntry] = [.action("Nouvelle playlist…", icon: "plus") { playlistName = ""; newPlaylistFor = t }]
+        if !playlists.isEmpty { lists.append(.divider) }
+        lists += playlists.map { pl in .action(pl.name) { library.add(t, to: pl) } }
+        e.append(.group("Ajouter à une playlist", icon: "list-plus", lists))
+        e.append(.action(t.isFavorite ? "Retirer des titres likés" : "Ajouter aux titres likés", icon: "heart") { library.toggleFavorite(t) })
+        e.append(.divider)
+        e.append(.action("Renommer…", icon: "pencil") { newName = t.displayTitle; renaming = t })
+        if let url = URL(string: t.sourceURL) { e.append(.link("Voir sur TikTok", icon: "external-link", url: url)) }
         if let file = t.fileURL, t.status == .done {
-            Button("Afficher dans le Finder") { NSWorkspace.shared.activateFileViewerSelecting([file]) }
-            Button("Retélécharger le son") { library.redownload(t) }
+            e.append(.action("Afficher dans le Finder", icon: "search") { NSWorkspace.shared.activateFileViewerSelecting([file]) })
+            e.append(.action("Retélécharger le son", icon: "circle-arrow-down") { library.redownload(t) })
         }
-        if t.status == .failed { Button("Réessayer") { library.retry(t) } }
-        Divider()
-        if let onRemove, let removeLabel { Button(removeLabel) { onRemove([t]) } }
-        Button("Supprimer du Mac…", role: .destructive) { deleting = t }
+        if t.status == .failed { e.append(.action("Réessayer", icon: "rotate-cw") { library.retry(t) }) }
+        e.append(.divider)
+        if let onRemove, let removeLabel { e.append(.action(removeLabel, icon: "circle-x") { onRemove([t]) }) }
+        e.append(.action("Supprimer du Mac…", icon: "trash-2", destructive: true) { deleting = t })
+        return e
     }
 }
 
@@ -218,7 +217,7 @@ private struct SoundRow: View {
     let select: () -> Void
     let play: () -> Void
     let like: () -> Void
-    let menu: () -> AnyView
+    let menu: () -> [MenuEntry]
     @State private var hover = false
 
     var body: some View {
@@ -265,13 +264,13 @@ private struct SoundRow: View {
 
             trailing.frame(width: Columns.duration, alignment: .trailing)
 
-            // A Menu is a real AppKit pop-up button: create it only on the hovered row, not on all 59.
+            // The same menu as the right-click, opened at the pointer; only built on the hovered row.
             ZStack {
                 if hover {
-                    Menu { menu() } label: {
+                    Button { ContextMenuPresenter.shared.show(menu()) } label: {
                         Icon("ellipsis", size: 18).foregroundStyle(.white)
                     }
-                    .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                    .buttonStyle(.plain)
                 }
             }
             .frame(width: Columns.more)
@@ -290,15 +289,27 @@ private struct SoundRow: View {
         return hover ? .white.opacity(0.07) : .clear
     }
 
-    /// The number; on hover a play button; the playing sound shows an animated wave.
+    /// The number, which becomes a play button under the pointer. The button is always there (only its look changes
+    /// with the hover): when it was created on hover, a quick click-and-leave hit nothing and did not play.
     @ViewBuilder
     private var leading: some View {
-        if hover, track.status == .done {
+        if track.status == .done {
             Button(action: play) {
-                Icon(isCurrent && isPlaying ? "pause" : "play", size: 14, filled: true).foregroundStyle(.white)
+                ZStack(alignment: .trailing) {
+                    if hover {
+                        Icon(isCurrent && isPlaying ? "pause" : "play", size: 14, filled: true).foregroundStyle(.white)
+                    } else if isCurrent && isPlaying {
+                        PlayingBars(size: 14).foregroundStyle(Theme.accent)
+                    } else {
+                        Text("\(number)").font(.body.monospacedDigit())
+                            .foregroundStyle(isCurrent ? Theme.accent : Theme.textSecondary)
+                    }
+                }
+                .frame(width: Columns.number, height: Self.height, alignment: .trailing)
+                .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            .help(isCurrent && isPlaying ? "Pause" : "Lire")
+            .help(hover ? (isCurrent && isPlaying ? "Pause" : "Lire") : "")
         } else if isCurrent && isPlaying {
             PlayingBars(size: 14).foregroundStyle(Theme.accent)
         } else {
@@ -347,12 +358,4 @@ private struct SoundRow: View {
         if track.addedAt > Date(timeIntervalSinceNow: -30 * 86400) { return Self.relative.localizedString(for: track.addedAt, relativeTo: .now) }
         return Self.day.string(from: track.addedAt)
     }
-}
-
-/// Builds its content only when SwiftUI actually renders it (a menu being opened),
-/// not every time the row it is attached to is laid out.
-private struct Deferred<Content: View>: View {
-    let content: () -> Content
-    init(@ViewBuilder _ content: @escaping () -> Content) { self.content = content }
-    var body: some View { content() }
 }

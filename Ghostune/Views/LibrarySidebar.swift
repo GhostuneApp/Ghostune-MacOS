@@ -18,6 +18,7 @@ struct LibrarySidebar: View {
     @State private var deletingCollection: TTCollection?
     @State private var deletingPlaylist: Playlist?
     @FocusState private var searchFocused: Bool
+    @State private var showAddMenu = false
 
     enum Filter: String, CaseIterable { case all = "Tout", collections = "Collections", playlists = "Playlists" }
 
@@ -79,12 +80,22 @@ struct LibrarySidebar: View {
     private func open(_ info: ListInfo) { state.open(isOpen(info) ? nil : info.route) }
 
     private var addMenu: some View {
-        Menu {
-            Button("Ajouter une collection TikTok…") { state.showAddCollection = true }
-            Button("Nouvelle playlist…") { state.showNewPlaylist = true }
-        } label: { Icon("plus", size: 18) }
-        .menuStyle(.button).buttonStyle(IconButtonStyle(size: 30)).menuIndicator(.hidden).fixedSize()
-        .help("Ajouter")
+        Button { showAddMenu.toggle() } label: { Icon("plus", size: 18) }
+            .buttonStyle(IconButtonStyle(size: 30, lit: showAddMenu))
+            .help("Ajouter")
+            .popover(isPresented: $showAddMenu, arrowEdge: .trailing) {
+                VStack(spacing: 2) {
+                    MenuRow(icon: "layers", title: "Ajouter une collection TikTok", hint: "⌘N") {
+                        showAddMenu = false; state.showAddCollection = true
+                    }
+                    MenuRow(icon: "list-plus", title: "Nouvelle playlist", hint: "⇧⌘N") {
+                        showAddMenu = false; state.showNewPlaylist = true
+                    }
+                }
+                .padding(6)
+                .frame(width: 320)
+                .presentationBackground(Theme.card)
+            }
     }
 
     private func expanded(_ search: Binding<String>) -> some View {
@@ -101,11 +112,11 @@ struct LibrarySidebar: View {
                     if filter != .playlists {
                         ForEach(collections) { c in
                             row(.collection(c, tracks), kind: "Collection")
-                                .contextMenu {
-                                    Button("Synchroniser avec TikTok") { Task { await library.sync(c) } }
-                                    if let url = URL(string: c.sourceURL) { Link("Ouvrir dans TikTok", destination: url) }
-                                    Divider()
-                                    Button("Supprimer la collection…", role: .destructive) { deletingCollection = c }
+                                .appContextMenu {
+                                    var e: [MenuEntry] = [.action("Synchroniser avec TikTok", icon: "refresh-cw") { Task { await library.sync(c) } }]
+                                    if let url = URL(string: c.sourceURL) { e.append(.link("Ouvrir dans TikTok", icon: "external-link", url: url)) }
+                                    e += [.divider, .action("Supprimer la collection…", icon: "trash-2", destructive: true) { deletingCollection = c }]
+                                    return e
                                 }
                         }
                     }
@@ -118,10 +129,10 @@ struct LibrarySidebar: View {
                                     for id in ids { if let t = byID[id] { library.add(t, to: p) } }
                                     return !ids.isEmpty
                                 }
-                                .contextMenu {
-                                    Button("Renommer…") { newName = p.name; renaming = p }
-                                    Divider()
-                                    Button("Supprimer la playlist…", role: .destructive) { deletingPlaylist = p }
+                                .appContextMenu {
+                                    [.action("Renommer…", icon: "pencil") { newName = p.name; renaming = p },
+                                     .divider,
+                                     .action("Supprimer la playlist…", icon: "trash-2", destructive: true) { deletingPlaylist = p }]
                                 }
                         }
                     }
@@ -193,13 +204,25 @@ struct LibrarySidebar: View {
         .foregroundStyle(.white)
     }
 
+    /// The filter chips on one line each; on a narrow library they tighten up, then scroll sideways rather than wrap.
     private var filters: some View {
-        HStack(spacing: 8) {
+        ViewThatFits(in: .horizontal) {
+            chips(spacing: 8, padding: 12)
+            chips(spacing: 6, padding: 9)
+            ScrollView(.horizontal) { chips(spacing: 6, padding: 10) }
+                .scrollIndicators(.never)
+        }
+    }
+
+    private func chips(spacing: CGFloat, padding: CGFloat) -> some View {
+        HStack(spacing: spacing) {
             ForEach(Filter.allCases, id: \.self) { f in
                 Button { withAnimation(.easeOut(duration: 0.15)) { filter = f } } label: {
                     Text(f.rawValue)
                         .font(.callout.weight(.medium))
-                        .padding(.horizontal, 12).padding(.vertical, 6)
+                        .lineLimit(1)
+                        .fixedSize()
+                        .padding(.horizontal, padding).padding(.vertical, 6)
                         .foregroundStyle(filter == f ? Theme.accentInk : .white)
                         .background(filter == f ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Theme.row), in: .capsule)
                         .contentShape(.capsule)
