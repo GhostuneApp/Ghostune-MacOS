@@ -19,6 +19,7 @@
   <img src="https://img.shields.io/badge/macOS-15%2B-B38BFF?style=flat-square" alt="macOS 15+">
   <img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20SwiftData-7373FA?style=flat-square" alt="SwiftUI and SwiftData">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/GhostuneApp/Ghostune-MacOS?style=flat-square&color=7373FA" alt="License"></a>
+  <a href="https://ko-fi.com/ghostune"><img src="https://img.shields.io/badge/Ko--fi-support-B38BFF?style=flat-square&logo=ko-fi&logoColor=white" alt="Support Ghostune on Ko-fi"></a>
 </p>
 
 ## Overview
@@ -130,6 +131,12 @@ No. The collection must be public in TikTok.
 
 **Where are my sounds?**
 In `~/Library/Application Support/Ghostune/Media`. **Réglages → Stockage → Afficher dans le Finder** opens the folder.
+
+## Support Ghostune
+
+Ghostune is free, open source and has no ads or tracking. If it found a home on your Mac, you can support its development on Ko-fi: it helps pay for the Apple developer fee and keeps new features coming.
+
+<p align="center"><a href="https://ko-fi.com/ghostune"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support Ghostune on Ko-fi"></a></p>
 
 ## Credits
 
