@@ -29,6 +29,15 @@ Everything happens on your Mac. There is no server and no account: [yt-dlp](http
 
 This is the Mac version of [Ghostune for iPhone](https://github.com/GhostuneApp/Ghostune-IOS). The interface is in French.
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/stage.png" alt="The stage: the TikTok clip of the sound playing, and the list beneath it">
+</p>
+<p align="center">
+  <img src="assets/screenshots/queue.png" alt="The queue panel, with the sounds up next">
+</p>
+
 ## Install
 
 1. Download `Ghostune-<version>.dmg` from the [latest release](https://github.com/GhostuneApp/Ghostune-MacOS/releases/latest).
