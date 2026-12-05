@@ -81,9 +81,11 @@ final class AudioPlayer {
     /// Output volume (0…1), independent of the system volume, like Music.
     var volume: Float = UserDefaults.standard.object(forKey: "player.volume") as? Float ?? 1 {
         didSet {
-            volume = min(max(volume, 0), 1)
-            engine.mainMixerNode.outputVolume = volume
-            UserDefaults.standard.set(volume, forKey: "player.volume")
+            // No reassignment here: writing `volume` from its own didSet recursed until the stack overflowed.
+            // Callers keep it within 0…1 (the slider's range, the mute button).
+            let v = min(max(volume, 0), 1)
+            engine.mainMixerNode.outputVolume = v
+            UserDefaults.standard.set(v, forKey: "player.volume")
         }
     }
 
@@ -157,9 +159,17 @@ final class AudioPlayer {
         load(at: 0, play: true)
     }
 
+    /// Drops the other copies of `track` from the queue, keeping the one playing and `index` on it.
+    /// (Reading `current` inside `removeAll` on `queue` was an exclusive-access violation: it crashed.)
+    private func removeOtherCopies(of track: PlayableTrack) {
+        let currentID = current?.id
+        queue.removeAll { $0.id == track.id && $0.id != currentID }
+        if let currentID, let i = queue.firstIndex(where: { $0.id == currentID }) { index = i }
+    }
+
     func playNext(_ track: PlayableTrack) {
         guard current != nil else { play([track]); return }
-        queue.removeAll { $0.id == track.id && $0.id != current?.id }
+        removeOtherCopies(of: track)
         queue.insert(track, at: min(index + 1, queue.count))
         if !original.contains(track) { original.append(track) }
         saveState()
@@ -167,7 +177,7 @@ final class AudioPlayer {
 
     func addToQueue(_ track: PlayableTrack) {
         guard current != nil else { play([track]); return }
-        queue.removeAll { $0.id == track.id && $0.id != current?.id }
+        removeOtherCopies(of: track)
         queue.append(track)
         if !original.contains(track) { original.append(track) }
         saveState()

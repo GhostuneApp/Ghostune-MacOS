@@ -66,7 +66,10 @@ struct GhostuneApp: App {
 final class AppState {
     /// The list open on the stage; nil = the stage shows what is playing.
     /// `-ui.opened <context key>` at launch opens that list (used to capture screens; never saved).
+    /// Otherwise the list left open last time is reopened, so the app comes back on the same page.
+    private static let openedKey = "ui.lastOpened"
     private(set) var opened: ListRoute? = ListRoute(contextKey: UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["ui.opened"] as? String)
+        ?? ListRoute(contextKey: UserDefaults.standard.string(forKey: AppState.openedKey))
     var showAddCollection = false
     var showNewPlaylist = false
     var showQueue = false
@@ -83,6 +86,7 @@ final class AppState {
             searchText = ""
             opened = route
         }
+        UserDefaults.standard.set(route?.contextKey, forKey: Self.openedKey)
     }
 
     /// Back to the sound playing now.
